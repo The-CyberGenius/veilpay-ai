@@ -1,0 +1,60 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VeilPay AI — Private Invoice Payments on BNB Chain</title>
+<meta name="description" content="AI-written invoices, shielded payment links, private receipts. Freelancers get paid on BNB Chain without exposing income on a public explorer.">
+<link rel="stylesheet" href="styles.css"></head>
+<body>
+<div class="glow"></div>
+<header><div class="logo">◈ VeilPay <span>AI</span></div><nav><a href="#create">Create invoice</a><a href="#how">How it works</a><a href="#receipt">Receipt</a></nav><div class="badge">BNB Testnet · Demo</div></header>
+
+<section class="hero">
+<p class="eyebrow">BNB CHAIN PRIVACY HACKATHON · ANOMAPAY TRACK</p>
+<h1>Get paid in crypto.<br><em>Not in public.</em></h1>
+<p class="sub">VeilPay AI turns a plain invoice into a shielded payment link. Your client pays in one click, you get a verifiable private receipt — and your income stays off the public explorer.</p>
+<div class="stats"><div><b>0</b><span>amounts visible on explorer</span></div><div><b>1 click</b><span>for your client to pay</span></div><div><b>100%</b><span>receipts verifiable by you</span></div></div>
+</section>
+
+<main id="create" class="grid">
+<section class="card">
+<h2>1 · Create private invoice</h2>
+<label>Client name<input id="client" value="Acme Studio"></label>
+<label>Work delivered<input id="work" value="Landing page + AI chatbot"></label>
+<div class="row"><label>Amount<input id="amt" type="number" value="500" min="1"></label>
+<label>Currency<select id="cur"><option>USDT</option><option>USDC</option><option>BNB</option></select></label>
+<label>Due<select id="due"><option>7 days</option><option>14 days</option><option>30 days</option></select></label></div>
+<label>AI tone<select id="tone"><option value="friendly">Friendly</option><option value="professional">Professional</option><option value="short">Short &amp; crisp</option></select></label>
+<button id="makeBtn" onclick="make()">✦ Generate shielded payment link</button>
+<p class="fine">Demo mode: link is a mock shielded request. Production swaps one function for the AnomaPay / Hinkal SDK on BNB testnet — no real funds move here.</p>
+</section>
+
+<section class="card invoice" id="preview">
+<div class="inv-head"><span>◈ VeilPay AI</span><span id="invNo">INV-0001</span></div>
+<p class="inv-label">PRIVATE INVOICE</p>
+<h3 id="invAmt">500 USDT</h3>
+<p id="invFor">For Acme Studio · Landing page + AI chatbot</p>
+<div class="qrwrap"><canvas id="qr" width="168" height="168"></canvas><div>
+<p class="shield">🛡 Shielded on-chain</p>
+<p class="muted">Amount &amp; parties hidden from public explorer. Only payer + payee see the receipt.</p>
+<code id="link">veilpay://pay?chain=bnb-testnet…</code>
+<div class="btns"><button class="ghost" onclick="copyLink()">Copy link</button><button class="ghost" onclick="simulatePay()">▶ Simulate client payment</button></div>
+</div></div>
+<div class="note"><p class="note-label">AI PAYMENT NOTE</p><p id="note">Press generate — AI writes your payment note here.</p></div>
+<p class="commit">Commitment hash <code id="hash">—</code></p>
+</section>
+</main>
+
+<section id="how" class="steps">
+<h2>How it works</h2>
+<div class="stepgrid">
+<div><b>01</b><h3>Describe the work</h3><p>Type client, work and amount. AI writes a polished payment note in your tone.</p></div>
+<div><b>02</b><h3>Share shielded link</h3><p>Send the link or QR on WhatsApp/email. Client pays without a public amount trail.</p></div>
+<div><b>03</b><h3>Private receipt</h3><p>You both get a verifiable receipt. Tax/accounting proof for you, privacy from everyone else.</p></div>
+</div></section>
+
+<section id="receipt" class="card receipt hidden">
+<h2>✓ Payment received — private receipt</h2>
+<div class="rgrid"><div><span>Amount</span><b id="rAmt">—</b></div><div><span>From</span><b id="rFrom">—</b></div><div><span>Invoice</span><b id="rInv">—</b></div><div><span>Visibility</span><b>Only you + payer</b></div></div>
+<p class="muted">On a public explorer this transfer shows as shielded. This receipt is your proof of income for accounting — share it only where you choose.</p>
+</section>
+
+<footer>VeilPay AI · Built for BNB Chain Privacy Hackathon · Testnet demo, no real funds · Privacy claims limited to the integrated protocol (AnomaPay / Hinkal).</footer>
+<script src="app.js"></script></body></html>
